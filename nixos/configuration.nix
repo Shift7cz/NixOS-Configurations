@@ -13,6 +13,8 @@ in
 imports =
 	[ # Include the results of the hardware scan.
       		./hardware-configuration.nix
+		# Personal stuff, not in git. Template: user-configuration.example.nix
+		./user-configuration.nix
 	];
 
   	# Use the systemd-boot EFI boot loader.
@@ -80,8 +82,8 @@ imports =
 		enable = true;
 		settings = {
 			PermitRootLogin = "no";
-			PasswordAuthentication = true;
-			AllowUsers = [ "lukas" ];
+			PasswordAuthentication = false;
+			KbdInteractiveAuthentication = false;
 		};
 	};
 
@@ -92,16 +94,7 @@ imports =
 
 	services.blueman.enable = true;
 
-	# Define a user account. Don't forget to set a password with ‘passwd’.
-	users.users."lukas" = {
-  		isNormalUser = true;
-    		description = "Im the owner btw";
-		extraGroups = [ "networkmanager" "wheel" "input"];
-		packages = with pkgs; [];
-		openssh.authorizedKeys.keys = [
-			# SSH public key removed from this backup, add it back before using this file
-		];
-	};
+	# User account, SSH keys and allowed SSH users are in ./user-configuration.nix
 
 
 	programs.hyprland = {
@@ -167,11 +160,13 @@ imports =
 		nerd-fonts.jetbrains-mono
 
 		## hyprland
+		brightnessctl #brightness keys
 		elephant #for walker
 		#fuzzel #app launcher backup
 		hyprpaper
 		hyprlock
 		ironbar #top bar
+		playerctl #media keys
 		swaynotificationcenter #notifications
 		tuigreet #greeter
 		walker #app launcher

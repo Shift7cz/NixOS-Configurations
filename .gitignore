@@ -1,0 +1,5 @@
+# Personal user config (SSH keys etc.)
+user-configuration.nix
+
+# macOS
+.DS_Store
