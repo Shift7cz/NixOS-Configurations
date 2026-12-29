@@ -1,0 +1,257 @@
+:root {
+    --bar-bg: rgba(0, 0, 0, 0.67);
+    --popup-bg: rgba(12, 12, 14, 0.92);
+    --surface-hover: rgba(255, 255, 255, 0.12);
+    --surface-active: rgba(102, 153, 204, 0.28);
+    --text-primary: #f2f4f8;
+    --text-muted: rgba(242, 244, 248, 0.68);
+    --accent: #6699cc;
+    --urgent: #b8292f;
+    --radius-bar: 10px;
+    --radius-pill: 8px;
+}
+
+* {
+    border: none;
+    box-shadow: none;
+    background-image: none;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+}
+
+/* Main bar & popups / dropdowns */
+window,
+window.background {
+    background-color: transparent;
+    border-radius: 10px;
+}
+
+#bar {
+    background-color: rgba(0, 0, 0, 0.67);
+    border-radius: 10px;
+}
+
+popover,
+popover > contents {
+    background-color: rgba(12, 12, 14, 0.92);
+    border-radius: 10px;
+}
+popover .view,
+calendar {
+    background-color: var(--bar-bg);
+    color: var(--text-primary);
+    border-radius: var(--radius-bar);
+}
+
+.popup,
+popover > contents {
+    background-color: var(--popup-bg);
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Global spacing & readable text */
+#start,
+#center,
+#end {
+    padding: 0 6px;
+}
+
+#start > * + *,
+#end > * + * {
+    margin-left: 8px;
+}
+
+box,
+button,
+label {
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+button,
+.widget {
+    border-radius: var(--radius-pill);
+    padding: 2px 7px;
+    min-height: 0;
+    min-width: 0;
+}
+
+button:hover,
+.widget:hover {
+    background-color: var(--surface-hover);
+}
+
+button:active,
+.widget:active {
+    background-color: var(--surface-active);
+}
+
+/* Workspaces & focused title */
+.workspaces .item {
+    border-radius: var(--radius-pill);
+    padding: 2px 7px;
+    margin-right: 3px;
+    color: var(--text-muted);
+}
+
+.workspaces .item.visible {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.workspaces .item.focused {
+    color: var(--text-primary);
+    background-color: var(--surface-active);
+    box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.workspaces .item.urgent {
+    background-color: var(--urgent);
+    color: #ffffff;
+}
+
+.focused {
+    color: var(--text-primary);
+    padding: 0 6px;
+}
+
+/* Clipboard, notifications, keyboard, network */
+.clipboard,
+.notifications,
+.keyboard,
+.network-manager {
+    padding: 2px 7px;
+    color: var(--text-primary);
+}
+
+/* Tray & Bluetooth (prevent cramming) */
+.tray {
+    padding: 0 4px;
+}
+
+.tray .item {
+    margin: 0 3px;
+}
+
+.bluetooth {
+    padding: 2px 8px;
+    color: var(--text-primary);
+}
+
+.popup-bluetooth box,
+.popup-bluetooth button,
+.popup-bluetooth label {
+    margin: 2px 0;
+    padding: 4px 8px;
+}
+
+.popup-bluetooth button + button {
+    margin-top: 4px;
+}
+
+.popup-bluetooth .header {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+
+.bluetooth label,
+.bluetooth image {
+    color: var(--text-primary);
+    margin-right: 4px;
+}
+
+.bluetooth label:last-child,
+.bluetooth image:last-child {
+    margin-right: 0;
+}
+
+/* Audio / Volume bar & popup contrast */
+.volume,
+.volume label,
+.volume image,
+.popup-volume,
+.popup-volume label {
+    color: var(--text-primary);
+}
+
+.volume {
+    padding: 2px 7px;
+}
+
+scale > trough {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+scale > trough > highlight {
+    background-color: var(--accent);
+    border-radius: 6px;
+}
+
+scale > trough > slider {
+    background-color: #ffffff;
+    border-radius: 999px;
+    min-width: 12px;
+    min-height: 12px;
+}
+
+switch {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+}
+
+switch:checked {
+    background-color: var(--accent);
+}
+
+switch > slider {
+    background-color: #ffffff;
+    border-radius: 999px;
+}
+
+/* System info & battery */
+.sysinfo {
+    padding: 2px 7px;
+}
+
+.sysinfo > * + * {
+    margin-left: 10px;
+}
+
+.battery {
+    padding: 2px 7px;
+    color: var(--text-primary);
+}
+
+.battery.warning {
+    color: #f0b429;
+}
+
+.battery.critical {
+    color: #ff5c5c;
+    font-weight: bold;
+}
+
+/* Clock */
+.clock {
+    font-weight: 600;
+    padding: 2px 8px;
+    color: var(--text-primary);
+}
+
+.popup-clock .calendar-clock {
+    font-size: 2.0em;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.popup-clock .calendar .today {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-radius: var(--radius-pill);
+}
+

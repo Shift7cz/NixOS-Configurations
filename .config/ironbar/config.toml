@@ -1,0 +1,155 @@
+position = "top"
+height = 20
+
+[margin]
+top = 4
+bottom = 1
+left = 4
+right = 4
+
+[[start]]
+type = "workspaces"
+
+[[start]]
+type = "focused"
+icon_size = 16
+
+[[start]]
+type = "clipboard"
+max_items = 3
+
+  [start.truncate]
+  mode = "end"
+  length = 50
+
+[[start]]
+type = "notifications"
+show_count = true
+
+  [start.icons]
+  closed_none = "󰍥"
+  closed_some = "󱥂"
+  closed_dnd = "󱅯"
+  open_none = "󰍡"
+  open_some = "󱥁"
+  open_dnd = "󱅮"
+
+[[center]]
+type = "clock"
+
+[[end]]
+type = "tray"
+direction = "horizontal"
+
+[[end]]
+type = "keyboard"
+show_scroll = false
+
+  [end.icons]
+  caps_on = "󰪛"
+
+    [end.icons.layout_map]
+    "English (US)" = " US"
+    "Czech (QWERTY)" = "CZQ"
+
+[[end]]
+type = "volume"
+format = "{icon} {percentage}%"
+sink_slider_orientation = "vertical"
+max_volume = 100
+truncate = "end"
+truncate_popup = "end"
+
+  [end.icons]
+  volume = "󰕾"
+  muted = "󰝟"
+
+[end.profiles.medium]
+when = 66.66
+
+  [end.profiles.medium.icons]
+  volume = "󰖀"
+
+[end.profiles.low]
+when = 33.33
+
+  [end.profiles.low.icons]
+  volume = "󰕿"
+
+[[end]]
+type = "network_manager"
+icon_size = 14
+types_blacklist = [ "loopback", "bridge" ]
+
+[end.profiles.wired_disconnected]
+icon = "icon:network-wired-disconnected-symbolic"
+
+  [end.profiles.wired_disconnected.when]
+  type = "wired"
+  state = "disconnected"
+
+[[end]]
+type = "bluetooth"
+icon_size = 27 
+
+  [end.format]
+  not_found = ""
+  disabled = " Off 󰂲"
+  enabled = ""
+  connected = "󰂰 "
+  connected_battery = "󰂰 "
+  #connected_battery = "󰂰 • {device_battery_percent}%"
+
+  [end.popup]
+  header = " Enable Bluetooth"
+  disabled = "{adapter_status}"
+
+    [end.popup.max_height]
+    devices = 5
+
+    [end.popup.device]
+    header = "{device_alias}"
+    header_battery = "{device_alias}"
+    footer = "{device_status}"
+    footer_battery = "{device_status} • Battery {device_battery_percent}%"
+
+  [end.adapter_status]
+  not_found = "No Bluetooth adapters found"
+  enabled = "Bluetooth enabled"
+  enabling = "Enabling Bluetooth..."
+  disabled = "Bluetooth disabled"
+  disabling = "Disabling Bluetooth..."
+
+  [end.device_status]
+  connected = "Connected"
+  connecting = "Connecting..."
+  disconnected = "Disconnect"
+  disconnecting = "Disconnecting..."
+
+[[end]]
+type = "sys_info"
+format = [
+    " {cpu_percent}%",
+    " {memory_percent}%",
+]
+
+[end.interval]
+cpu = 1
+
+
+[[end]]
+type = "battery"
+#show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'"
+format = "{percentage}%"
+icon_size = 16
+
+[end.profiles.warning]
+percent = 20
+
+[end.profiles.critical]
+format = "[LOW] {percentage}%"
+
+  [end.profiles.critical.when]
+  percent = 5
+  charging = false
+
